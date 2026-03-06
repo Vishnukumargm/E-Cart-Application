@@ -1,5 +1,6 @@
 package com.springboot.E_Cart.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -15,12 +16,12 @@ public class ProductReview {
 
     @Min(value = 1)
     @Max(value = 5)
-    private Integer rating;
+    private Double rating;
 
     private String comment;
 
 
-    public ProductReview(Long id, Integer rating, String comment) {
+    public ProductReview(Long id, Double rating, String comment) {
         super();
         Id = id;
         this.rating = rating;
@@ -29,6 +30,12 @@ public class ProductReview {
 
     @ManyToOne()
     @JoinColumn(name = "product_id")
+    @JsonIgnore
     private Product product;
+
+    public ProductReview() {
+        super();
+    }
+
 
 }

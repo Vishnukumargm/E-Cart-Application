@@ -19,7 +19,7 @@ public class ProductSpecification {
         };
     }
 
-    public static Specification<Product> hasNameOrDescription(String keyword) {
+    public static Specification<Product> hasNameOrDescriptionLike(String keyword) {
         return (root, query, criteriaBuilder) ->{
             if(keyword == null || keyword.isEmpty()) return null;
             String searchKeyword = "%" + keyword.toLowerCase() + "%";
@@ -37,4 +37,6 @@ public class ProductSpecification {
             return criteriaBuilder.greaterThanOrEqualTo(root.get("rating"), ratings);
         };
     }
+
+
 }

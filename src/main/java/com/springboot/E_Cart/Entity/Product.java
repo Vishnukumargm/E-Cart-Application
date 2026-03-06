@@ -13,14 +13,14 @@ import java.util.stream.Collectors;
 
 @Entity
 @Data
-//@NoArgsConstructor
+
 //@AllArgsConstructor
 @Table(name = "Products")
 public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @Column(nullable = false)
     @NotBlank(message = "Name must be given")
@@ -38,10 +38,10 @@ public class Product {
 
 
     @NotNull(message = "seller must be give")
-    public String seller;
+    private String seller;
 
     @NotNull(message = "stock feild is required")
-    public Integer stock;
+    private Integer stock;
 
     private Integer numOfReviews = 0;
 
@@ -49,11 +49,15 @@ public class Product {
     @JoinColumn(name = "product_id")
     private List<ProductImage> images;
 
+    public Product(List<ProductImage> images) {
+        this.images = images;
+    }
+
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "product_id")
     private List<ProductReview> reviews;
 
-    public Product(Integer id, String name, double price, String description,String category, double rating, String seller, Integer stock, List<String> images) {
+    public Product(Long id, String name, double price, String description,String category, double rating, String seller, Integer stock, List<String> images) {
         this.id = id;
         this.name = name;
         this.price = price;
@@ -68,4 +72,6 @@ public class Product {
     public Product() {
         super();
     }
+
+
 }
